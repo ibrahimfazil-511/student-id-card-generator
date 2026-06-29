@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Student ID Card</title>
+    <style>
+        /* --- Deep Space Reset & Background --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #09090e;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.2) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Moving Cybertech Orbs */
+        .bg-glow-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 70%);
+            top: -10%;
+            left: -10%;
+            filter: blur(40px);
+            z-index: 1;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        .bg-glow-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, rgba(14, 165, 233, 0) 70%);
+            bottom: -10%;
+            right: -10%;
+            filter: blur(50px);
+            z-index: 1;
+            animation: float 12s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        /* --- Cyberpunk Glassmorphic ID Card --- */
+        .id-card-container {
+            width: 350px;
+            height: 540px;
+            background: rgba(17, 17, 27, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.6),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .id-card-container:hover {
+            transform: translateY(-8px) scale(1.01);
+        }
+
+        /* Top Cyber Mesh Glow Line */
+        .id-card-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #0ea5e9, #4f46e5);
+            background-size: 200% auto;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* --- Card Header --- */
+        .card-header {
+            padding: 28px 24px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header h2 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+        }
+
+        .card-header p {
+            font-size: 0.72rem;
+            color: #38bdf8;
+            margin-top: 6px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        /* --- Holographic Avatar Container --- */
+        .image-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .image-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.2) 0%, transparent 70%);
+            top: -10px;
+            z-index: -1;
+        }
+
+        .student-avatar {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.01));
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .student-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #1e1e2f;
+            border: 2px solid #0f172a;
+        }
+
+        /* --- Sci-Fi Info Fields Grid --- */
+        .card-body {
+            padding: 24px 32px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-group:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-left-color: #4f46e5;
+            transform: translateX(4px);
+        }
+
+        /* Course specific styling structure */
+        .info-group.course-field {
+            border-left-color: rgba(14, 165, 233, 0.4);
+        }
+        .info-group.course-field:hover {
+            border-left-color: #0ea5e9;
+        }
+
+        .info-label {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f8fafc;
+            letter-spacing: 0.3px;
+        }
+
+        /* --- Glowing Action Controls --- */
+        .action-wrapper {
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            padding: 14px 38px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.5);
+            background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+        }
+
+        .download-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .download-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .download-btn:hover svg {
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="id-card-container" id="idCardWrapper" style="display: none;">
+        <div class="card-header">
+            <h2>Campus Portal</h2>
+            <p>Official Student Pass</p>
+        </div>
+
+        <div class="image-wrapper">
+            <div class="student-avatar">
+                <img id="studentCardImg" src="" alt="Student Profile Picture" crossorigin="anonymous">
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="info-group">
+                <span class="info-label">Full Name</span>
+                <div class="info-value" id="lbl_name">---</div>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label">Father Name</span>
+                <div class="info-value" id="lbl_fname">---</div>
+            </div>
+
+            <div class="info-group course-field">
+                <span class="info-label">Enrolled Course</span>
+                <div class="info-value" id="lbl_course" style="color: #0ea5e9;">---</div>
+            </div>
+
+            <div class="info-group">
+                <span class="info-label">Campus Branch</span>
+                <div class="info-value" id="lbl_campus">---</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-wrapper" id="actionArea" style="display: none;">
+        <button class="download-btn" id="btnDownloadCard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download ID Card
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

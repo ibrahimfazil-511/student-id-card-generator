@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses & Descriptions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #334155;
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            color: #1e293b;
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* --- Courses Grid --- */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Course Card --- */
+        .course-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #4f46e5;
+        }
+
+        /* --- Badge/Icon Styling --- */
+        .course-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .web-dev .course-badge { background-color: #e0e7ff; color: #4f46e5; }
+        .python .course-badge { background-color: #fef3c7; color: #d97706; }
+        .ui-ux .course-badge { background-color: #fae8ff; color: #d946ef; }
+        .graphics .course-badge { background-color: #dcfce7; color: #16a34a; }
+
+        .course-card h3 {
+            color: #1e293b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        /* --- Card Footer/Action --- */
+        .course-footer {
+            display: flex;
+            align-items: center;
+            color: #4f46e5;
+            font-weight: 600;
+            font-size: 0.9rem;
+            gap: 6px;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 768px) {
+            body { padding: 40px 15px; }
+            .header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Explore Our Programs</h1>
+            <p>Elevate your skills with high-demand professional training courses.</p>
+        </div>
+
+        <div class="courses-grid">
+            
+            <div class="course-card web-dev">
+                <div class="course-badge">&lt;/&gt;</div>
+                <h3>Web Development</h3>
+                <p>Master the foundations of the web. Learn core structural languages like HTML5 and CSS3 for stunning UI, alongside JavaScript to create fully interactive and dynamic user interfaces.</p>
+                <div class="course-footer">HTML, CSS, JavaScript</div>
+            </div>
+
+            <div class="course-card python">
+                <div class="course-badge">Py</div>
+                <h3>Python Programming</h3>
+                <p>Dive into one of the world's most versatile languages. This course covers everything from basic programming logic and scripts to data automation and foundational back-end backend principles.</p>
+                <div class="course-footer">Data & Core Programming</div>
+            </div>
+
+            <div class="course-card ui-ux">
+                <div class="course-badge">UX</div>
+                <h3>UI/UX Designing</h3>
+                <p>Focus on human-centered designs. Wireframe, prototype, and build practical UI aesthetics using top industry workflows. Understand target research, layouts, and user journeys.</p>
+                <div class="course-footer">Figma & Adobe XD</div>
+            </div>
+
+            <div class="course-card graphics">
+                <div class="course-badge">Ai</div>
+                <h3>Graphic Designing</h3>
+                <p>Unleash your visual creativity. Learn the conceptual rules of branding, composition, typography, and professional asset generation using vector tools for both digital and print production.</p>
+                <div class="course-footer">Photoshop & Illustrator</div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>    
+    <script src="app.js"></script>
+</body>
+</html>

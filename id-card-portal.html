@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download ID Card Portal</title>
+    <style>
+        /* --- General Reset & Styling --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #334155;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .portal-container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .portal-header h2 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .portal-header p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        /* --- Input Form Styling --- */
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .search-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .search-group input {
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background-color: #f8fafc;
+            transition: all 0.25s ease;
+        }
+
+        .search-group input:focus {
+            border-color: #4f46e5;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .fetch-btn {
+            width: 100%;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .fetch-btn:hover {
+            background-color: #4338ca;
+        }
+
+        /* --- Premium ID Card UI --- */
+        .id-card-wrapper {
+            margin-top: 24px;
+            display: block; /* dynamic logic ke zariye isse show/hide kiya ja sakta hai */
+        }
+
+        .id-card {
+            width: 320px;
+            height: 480px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+            overflow: hidden;
+            position: relative;
+            margin: 0 auto 20px auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        /* Decorative Background Patterns */
+        .id-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(79, 70, 229, 0.15);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+
+        /* Card Header */
+        .card-top {
+            background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #0ea5e9;
+        }
+
+        .card-top h3 {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-top p {
+            font-size: 0.7rem;
+            color: #e0e7ff;
+            margin-top: 2px;
+        }
+
+        /* Student Image Avatar */
+        .avatar-container {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            margin: 25px auto 15px auto;
+            overflow: hidden;
+            background: #f1f5f9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Card Student Details */
+        .student-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .student-title {
+            font-size: 0.8rem;
+            color: #0ea5e9;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .details-grid {
+            padding: 0 30px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+        }
+
+        .detail-label {
+            width: 90px;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: #f1f5f9;
+            font-weight: 500;
+        }
+
+        /* QR Code & Barcode Placeholder */
+        .card-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 30px;
+            background: rgba(15, 23, 42, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .signature {
+            text-align: left;
+        }
+
+        .signature p {
+            font-size: 0.65rem;
+            color: #64748b;
+            border-top: 1px dashed #64748b;
+            margin-top: 15px;
+            padding-top: 2px;
+        }
+
+        .barcode-placeholder {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 4px;
+            padding: 4px;
+        }
+
+        /* --- Action Download Button --- */
+        .action-container {
+            margin-top: 15px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+        }
+
+        .download-btn:hover {
+            background-color: #059669;
+        }
+
+        .back-portal-link {
+            display: block;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-portal-link:hover {
+            color: #4f46e5;
+        }
+        #cardName{
+            display: flex;
+            justify-content: center;
+        }
+        #cardCourse{
+         display: flex;
+         justify-content: center;   
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        <div class="portal-header">
+            <h2>Verify Student Identity</h2>
+            <p>Enter registered mobile number to generate official smart card</p>
+        </div>
+
+        <div class="search-group">
+            <label for="searchPhone">Registered Phone Number</label>
+            <input type="tel" id="searchPhone" placeholder="e.g. 03XX-XXXXXXX" required>
+        </div>
+        <button type="button" class="fetch-btn" id="generateCardBtn">Generate Identity Card</button>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
